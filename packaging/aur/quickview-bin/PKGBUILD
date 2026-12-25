@@ -1,0 +1,24 @@
+# Maintainer: MoreBrackets <apt@morebrackets.org>
+pkgname=quickview-bin
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Lightning-fast, pure-Rust, GPU-accelerated Linux image viewer with EXIF, histogram, and crop editing"
+arch=('x86_64')
+url="https://github.com/morebrackets/quickview"
+license=('Unlicense')
+depends=('glibc' 'gcc-libs')
+optdepends=(
+    'xdg-desktop-portal: native Open/Save dialogs and wallpaper integration'
+    'libxkbcommon: Wayland/X11 keyboard support'
+    'vulkan-icd-loader: hardware GPU acceleration'
+)
+provides=('quickview')
+conflicts=('quickview')
+source=("https://github.com/morebrackets/quickview/releases/download/v${pkgver}/quickview_${pkgver}_amd64.deb")
+sha256sums=('e6e87da6febf96b22d522757f99618c52d7b3ff51304795bfb60d7de5511bb4b')
+
+package() {
+    bsdtar -xf "${srcdir}/data.tar."* -C "${pkgdir}/"
+    install -Dm644 "${pkgdir}/usr/share/doc/quickview/copyright" \
+        "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+}

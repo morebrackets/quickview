@@ -1,0 +1,18 @@
+pkgbase = quickview-bin
+	pkgdesc = Lightning-fast, pure-Rust, GPU-accelerated Linux image viewer with EXIF, histogram, and crop editing
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/morebrackets/quickview
+	arch = x86_64
+	license = Unlicense
+	depends = glibc
+	depends = gcc-libs
+	optdepends = xdg-desktop-portal: native Open/Save dialogs and wallpaper integration
+	optdepends = libxkbcommon: Wayland/X11 keyboard support
+	optdepends = vulkan-icd-loader: hardware GPU acceleration
+	provides = quickview
+	conflicts = quickview
+	source = https://github.com/morebrackets/quickview/releases/download/v1.0.0/quickview_1.0.0_amd64.deb
+	sha256sums = e6e87da6febf96b22d522757f99618c52d7b3ff51304795bfb60d7de5511bb4b
+
+pkgname = quickview-bin

@@ -22,6 +22,17 @@ Built with [Iced 0.14](https://iced.rs/) (`wgpu` GPU rendering + `tiny-skia` sof
 - **Fast Non-Destructive Rotate, Flip & Interactive Crop (`C`):** Rotate 90° (`[`/`]`), Flip H/V (`H`/`V`), interactive 8-handle rule-of-thirds crop box with aspect presets (`Free`, `Original`, `1:1`, `16:9`, `4:3`, `3:2`), and atomic Save (`Ctrl+S`) / Save As (`Ctrl+Shift+S` via XDG FileChooser portal) to PNG, JPEG, WebP, BMP, TIFF, or QOI.
 - **Native Linux Desktop Polish:** Copy Image (`Ctrl+C`) directly to Wayland/X11 clipboard, Set as Wallpaper, Move to Trash (`Delete`) with instant Undo (`Ctrl+Z`), Slideshow (`F5`), Fullscreen (`F11`), live directory watching (`notify`), drag-and-drop file opening, native Wayland `xdg_activation_v1` startup token consumption (no stuck busy cursor), and Dark/Light themes.
 
+## Footprint & Measurements
+
+Measured on Ubuntu 26.04 LTS (`x86_64`, default release build with LTO + strip):
+
+| Metric | QuickView |
+|---|---|
+| Compressed `.deb` download | **3.96 MiB** (`11.5 MiB` installed binary) |
+| Linked shared libraries (`ldd`) | **3** (`libc`, `libm`, `libgcc_s` — vs. 132 on GNOME Loupe) |
+| 4K JPEG (`3840×2160`) RSS (`tiny-skia` / `wgpu` GPU) | **137 MiB** / **310 MiB** (includes Vulkan GPU driver pages) |
+| Process launch (`--version` avg) | **1.3 ms** |
+
 ## Workspace Layout
 
 ```text
