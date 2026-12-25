@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3584e4"/>
+      <stop offset="100%" stop-color="#1a5fb4"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+    <linearGradient id="ridge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#2dd4bf"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect x="10" y="14" width="108" height="100" rx="20" fill="url(#frame)"/>
+  <rect x="18" y="22" width="92" height="84" rx="13" fill="url(#sky)"/>
+  <circle cx="84" cy="46" r="12" fill="url(#sun)"/>
+  <path d="M18 86 L46 54 L68 78 L84 62 L110 92 L110 93 C110 100 104 106 97 106 L31 106 C24 106 18 100 18 93 Z" fill="url(#ridge)" opacity="0.95"/>
+  <path d="M18 92 L50 64 L78 106 L31 106 C24 106 18 100 18 93 Z" fill="#1d4ed8" opacity="0.62"/>
+</svg>

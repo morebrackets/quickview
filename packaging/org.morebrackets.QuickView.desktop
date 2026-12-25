@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=QuickView
+GenericName=Image Viewer
+Comment=Lightning-fast, pure-Rust, GPU-accelerated desktop image viewer
+Icon=org.morebrackets.QuickView
+Exec=quickview %U
+Terminal=false
+Categories=Graphics;2DGraphics;Viewer;
+Keywords=image;viewer;photo;picture;gallery;svg;webp;gif;exif;crop;
+MimeType=image/png;image/jpeg;image/webp;image/gif;image/svg+xml;image/svg+xml-compressed;image/bmp;image/x-ms-bmp;image/x-icon;image/vnd.microsoft.icon;image/tiff;image/qoi;image/x-tga;image/x-portable-anymap;image/x-portable-pixmap;image/x-portable-graymap;image/x-portable-bitmap;image/vnd.radiance;
+StartupNotify=false
+StartupWMClass=org.morebrackets.QuickView

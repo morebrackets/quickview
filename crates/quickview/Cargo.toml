@@ -1,0 +1,27 @@
+[package]
+name = "quickview"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "A lightning-fast, pure-Rust, GPU-accelerated Linux image viewer"
+
+[features]
+default = ["gpu"]
+gpu = ["iced/wgpu"]
+
+[dependencies]
+chrono.workspace = true
+clap.workspace = true
+dirs.workspace = true
+humansize.workspace = true
+iced.workspace = true
+notify.workspace = true
+quickview-core = { path = "../quickview-core" }
+quickview-linux = { path = "../quickview-linux" }
+tokio.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+wayland-backend = { version = "0.3", features = ["client_system"] }
+wayland-client = "0.31"
+wayland-protocols = { version = "0.32", features = ["client", "staging"] }

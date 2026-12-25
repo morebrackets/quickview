@@ -1,0 +1,75 @@
+# QuickView
+
+A lightning-fast, pure-Rust, GPU-accelerated Linux image viewer designed as a sleek drop-in replacement for the default desktop Image Viewer.
+
+Built with [Iced 0.14](https://iced.rs/) (`wgpu` GPU rendering + `tiny-skia` software fallback, native Wayland & X11) with zero C/GTK runtime dependencies.
+
+![QuickView Inspector & Viewer](docs/screenshot.png)
+
+<details>
+<summary>Interactive Crop & Edit Mode</summary>
+
+![QuickView Crop Mode](docs/screenshot-crop.png)
+
+</details>
+
+## Highlights
+
+- **Instant Zero-Delay Browsing:** Bounded LRU decoded-image cache with background Tokio neighbor preloading (`[-2, -1, +1, +2]`) makes stepping through folders with `Left`/`Right` or mouse Back/Forward buttons feel instantaneous.
+- **Broad Pure-Rust Format Support:** PNG, JPEG (with EXIF orientation), WebP (static & animated), GIF (static & animated with Play/Pause `Space` and frame stepping `,`/`.`), SVG & gzip-compressed SVGZ via `resvg` with system fonts, BMP, ICO, TIFF, QOI, TGA, PNM, and HDR.
+- **Smooth GPU Viewport:** Cursor-anchored scroll-wheel zoom (`5%`–`2000%`), drag-to-pan, double-click Fit ↔ `100%`, middle-click reset Fit, automatic nearest-neighbor crisp pixel inspection at `>= 300%`, and toggleable transparency checkerboard (`T`).
+- **Properties, EXIF & RGB Histogram Sidebar (`I`):** Clean rounded inspector cards showing Folder (with one-click *Show in Folder* via `org.freedesktop.FileManager1`), Image Size & Megapixels, Format, File Size, Created/Modified timestamps, pure-Rust EXIF (`Originally Created`, Camera, Lens, Focal Length, Aperture, Shutter Speed, ISO, copyable GPS coordinates), and a live 64-bin RGB + Luminance histogram.
+- **Fast Non-Destructive Rotate, Flip & Interactive Crop (`C`):** Rotate 90° (`[`/`]`), Flip H/V (`H`/`V`), interactive 8-handle rule-of-thirds crop box with aspect presets (`Free`, `Original`, `1:1`, `16:9`, `4:3`, `3:2`), and atomic Save (`Ctrl+S`) / Save As (`Ctrl+Shift+S` via XDG FileChooser portal) to PNG, JPEG, WebP, BMP, TIFF, or QOI.
+- **Native Linux Desktop Polish:** Copy Image (`Ctrl+C`) directly to Wayland/X11 clipboard, Set as Wallpaper, Move to Trash (`Delete`) with instant Undo (`Ctrl+Z`), Slideshow (`F5`), Fullscreen (`F11`), live directory watching (`notify`), drag-and-drop file opening, native Wayland `xdg_activation_v1` startup token consumption (no stuck busy cursor), and Dark/Light themes.
+
+## Workspace Layout
+
+```text
+crates/
+├── quickview-core/   # Format detection, natural-sorted playlist, decoder (raster/GIF/WebP/SVG), EXIF, histogram, LRU preloader, crop/edit/export
+├── quickview-linux/  # Wayland/X11 clipboard, FileManager1 Show in Folder, XDG FileChooser/Wallpaper/Settings portals, Trash + restore
+└── quickview/        # Iced 0.14 GPU desktop binary + custom ImageViewport & Crop widget
+packaging/            # .desktop entry, SVG icon, AppStream metainfo
+scripts/              # One-command user installer & default MIME registration
+```
+
+## Getting Started
+
+```bash
+# Default release build (GPU-accelerated wgpu + tiny-skia fallback)
+cargo run --release -- /path/to/photo.png
+
+# Minimal software-only build (tiny-skia only, no wgpu)
+cargo run --release --no-default-features -- /path/to/photo.png
+
+# Install for the current user & set as default viewer for all image MIME types
+./scripts/install.sh
+
+# Run formatting, Clippy, and workspace tests
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
+```
+
+## Key Shortcuts
+
+| Shortcut | Action |
+|---|---|
+| `Left` / `Right` / Mouse Back & Forward | Previous / Next image in folder |
+| `Home` / `End` | First / Last image in folder |
+| Scroll / `+` / `-` | Smooth cursor-anchored zoom in / out |
+| `0` / `1` / Double-click | Fit to Window / Actual Size (`100%`) / Toggle |
+| `I` | Toggle Properties, EXIF & Histogram sidebar |
+| `C` | Toggle Interactive Crop & Edit mode (`Enter` to apply) |
+| `[` / `]` (or `R`) / `H` / `V` | Rotate Left / Rotate Right / Flip Horizontal / Flip Vertical |
+| `Ctrl+S` / `Ctrl+Shift+S` | Save / Save As (via native XDG FileChooser portal) |
+| `Ctrl+O` / `Ctrl+C` | Open Image / Copy Image pixels to clipboard |
+| `F11` (or `F`) / `F5` | Toggle Fullscreen / Slideshow |
+| `Space` / `,` / `.` | Play/Pause animated GIF/WebP (or slideshow) / Step frame |
+| `T` | Toggle transparency checkerboard |
+| `Delete` / `Ctrl+Z` | Move to Trash / Undo Trash |
+| `Escape` / `Ctrl+Q` | Exit crop / fullscreen / quit |
+
+## License
+
+Released into the public domain under [The Unlicense](LICENSE). Do anything you want with it—zero requirements.

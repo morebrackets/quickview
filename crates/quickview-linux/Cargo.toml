@@ -1,0 +1,18 @@
+[package]
+name = "quickview-linux"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Linux desktop integration (clipboard, portals, wallpaper, FileManager1, Trash) for QuickView"
+
+[dependencies]
+arboard.workspace = true
+open.workspace = true
+quickview-core = { path = "../quickview-core" }
+tokio.workspace = true
+trash.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+futures-util = { version = "0.3", default-features = false }
+zbus.workspace = true

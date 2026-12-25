@@ -1,0 +1,22 @@
+[package]
+name = "quickview-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Platform-agnostic image decoding, EXIF, preloading, and editing engine for QuickView"
+
+[dependencies]
+chrono.workspace = true
+dirs.workspace = true
+flate2.workspace = true
+humansize.workspace = true
+image.workspace = true
+kamadak-exif.workspace = true
+natord.workspace = true
+notify.workspace = true
+resvg.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+toml.workspace = true

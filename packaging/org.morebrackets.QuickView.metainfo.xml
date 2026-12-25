@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.morebrackets.QuickView</id>
+  <name>QuickView</name>
+  <summary>Lightning-fast, pure-Rust, GPU-accelerated desktop image viewer</summary>
+  <metadata_license>FSFAP</metadata_license>
+  <project_license>Unlicense</project_license>
+  <description>
+    <p>QuickView is a modern, pure-Rust image viewer built with Iced 0.14. It offers instant GPU-accelerated viewing, zero-delay adjacent image preloading, smooth cursor-anchored zoom and pan, animated GIF and WebP playback, vector SVG/SVGZ rendering, EXIF and RGB histogram inspection, and interactive rotate, flip, and crop editing.</p>
+  </description>
+  <launchable type="desktop-id">org.morebrackets.QuickView.desktop</launchable>
+  <url type="homepage">https://github.com/morebrackets/quickview</url>
+</component>
