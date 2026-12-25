@@ -35,10 +35,14 @@ scripts/              # One-command user installer & default MIME registration
 
 ## Install via APT (Ubuntu / Debian)
 
+Available for Ubuntu 24.04 LTS+, 25.x, 26.04 LTS+, and Debian 13+ (`amd64`) via the signed [MoreBrackets APT repository](https://morebrackets.github.io/apt/) (GPG fingerprint: `313C BACF A5C7 679F 8FE0 B8C2 FA52 F9BB D7C4 337A`):
+
 ```bash
-# Add the MoreBrackets signed APT repository once
+# 1. Add the MoreBrackets archive signing keyring once
 curl -fsSL https://morebrackets.github.io/apt/morebrackets-archive-keyring.gpg \
   | sudo tee /usr/share/keyrings/morebrackets-archive-keyring.gpg >/dev/null
+
+# 2. Add the APT repository (DEB822 format)
 cat <<'EOF' | sudo tee /etc/apt/sources.list.d/morebrackets.sources >/dev/null
 Types: deb
 URIs: https://morebrackets.github.io/apt
@@ -47,11 +51,14 @@ Components: main
 Signed-By: /usr/share/keyrings/morebrackets-archive-keyring.gpg
 EOF
 
+# 3. Install QuickView (and optionally QuickFM from the same repo)
 sudo apt update && sudo apt install quickview
 
-# Optional: set QuickView as your default image viewer
+# 4. Optional: set QuickView as your default image viewer
 quickview --set-default
 ```
+
+Updates arrive automatically with `sudo apt update && sudo apt upgrade`. You can also download standalone `.deb` packages directly from [GitHub Releases](https://github.com/morebrackets/quickview/releases).
 
 ## Build from Source
 
@@ -89,6 +96,21 @@ cargo test --workspace
 | `T` | Toggle transparency checkerboard |
 | `Delete` / `Ctrl+Z` | Move to Trash / Undo Trash |
 | `Escape` / `Ctrl+Q` | Exit crop / fullscreen / quit |
+
+## Publishing a New Release to APT
+
+1. Bump `version` in `Cargo.toml`, commit, and push `main`.
+2. Tag and push the release:
+   ```bash
+   git tag -a v1.0.1 -m "QuickView v1.0.1"
+   git push origin v1.0.1
+   ```
+   GitHub Actions ([release.yml](.github/workflows/release.yml)) builds an `ubuntu-24.04` `.deb` package and attaches it to the GitHub Release.
+3. Republish the signed APT repository immediately (or let its daily scheduled sync pick it up automatically):
+   ```bash
+   gh workflow run publish-apt.yml -R morebrackets/apt
+   ```
+   *(Optional: add a fine-grained GitHub PAT with `Contents: Read & Write` on `morebrackets/apt` as repository secret `APT_DISPATCH_TOKEN` so tagged releases automatically trigger `publish-apt.yml` right away.)*
 
 ## License
 
