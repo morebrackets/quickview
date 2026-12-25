@@ -1,0 +1,32 @@
+.TH QUICKVIEW 1 "2026" "QuickView 1.0.0" "User Commands"
+.SH NAME
+quickview \- lightning-fast, pure-Rust, GPU-accelerated Linux image viewer
+.SH SYNOPSIS
+.B quickview
+[\fIOPTIONS\fR] [\fIPATH\fR]
+.SH DESCRIPTION
+.B QuickView
+is a pure-Rust, GPU-accelerated Linux desktop image viewer built with Iced 0.14.
+It supports PNG, JPEG (with EXIF orientation), static and animated WebP and GIF,
+SVG/SVGZ vector rendering, BMP, ICO, TIFF, QOI, TGA, PNM, and HDR, with instant
+adjacent image preloading, an EXIF and RGB histogram inspector, and interactive
+non-destructive crop, rotate, and flip editing.
+.SH OPTIONS
+.TP
+.BR \-f ", " \-\-fullscreen
+Start in fullscreen mode.
+.TP
+.BR \-i ", " \-\-info
+Open with the Properties, EXIF, and RGB Histogram sidebar expanded.
+.TP
+.BR \-\-set\-default
+Register QuickView as the current user's default image viewer for all supported image MIME types.
+.TP
+.BR \-h ", " \-\-help
+Print help information.
+.TP
+.BR \-V ", " \-\-version
+Print version information.
+.SH SEE ALSO
+.BR quickfm (1),
+.BR xdg-mime (1)

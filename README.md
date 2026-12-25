@@ -33,7 +33,27 @@ packaging/            # .desktop entry, SVG icon, AppStream metainfo
 scripts/              # One-command user installer & default MIME registration
 ```
 
-## Getting Started
+## Install via APT (Ubuntu / Debian)
+
+```bash
+# Add the MoreBrackets signed APT repository once
+curl -fsSL https://morebrackets.github.io/apt/morebrackets-archive-keyring.gpg \
+  | sudo tee /usr/share/keyrings/morebrackets-archive-keyring.gpg >/dev/null
+cat <<'EOF' | sudo tee /etc/apt/sources.list.d/morebrackets.sources >/dev/null
+Types: deb
+URIs: https://morebrackets.github.io/apt
+Suites: stable
+Components: main
+Signed-By: /usr/share/keyrings/morebrackets-archive-keyring.gpg
+EOF
+
+sudo apt update && sudo apt install quickview
+
+# Optional: set QuickView as your default image viewer
+quickview --set-default
+```
+
+## Build from Source
 
 ```bash
 # Default release build (GPU-accelerated wgpu + tiny-skia fallback)
